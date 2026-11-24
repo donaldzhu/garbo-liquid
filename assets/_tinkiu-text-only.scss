@@ -1,7 +1,9 @@
 @use "typography" as *;
 @use "colors" as *;
+@use "layouts" as *;
 
 .tinkiu-text-only {
+
   h2,
   h3,
   h4,
@@ -49,6 +51,8 @@
   gap: var(--inner-column-gap);
   align-items: stretch;
 
+  margin: 0 auto;
+
   &:not(:first-child) {
     margin-top: var(--small-section-media-spacing);
   }
@@ -58,10 +62,18 @@
     min-width: 0;
     display: flex;
 
-    > a {
+    >a {
       display: flex;
       flex: 1;
       min-width: 0;
+    }
+  }
+
+  &--inset {
+    width: 50%;
+
+    @include mobile {
+      width: 70%;
     }
   }
 

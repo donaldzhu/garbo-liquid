@@ -3415,6 +3415,7 @@ product-info.tinkiu-product .tinkiu-product-description, product-info.tinkiu-pro
   display: flex;
   gap: var(--inner-column-gap);
   align-items: stretch;
+  margin: 0 auto;
 }
 .portable-text-image-row:not(:first-child) {
   margin-top: var(--small-section-media-spacing);
@@ -3428,6 +3429,14 @@ product-info.tinkiu-product .tinkiu-product-description, product-info.tinkiu-pro
   display: flex;
   flex: 1;
   min-width: 0;
+}
+.portable-text-image-row--inset {
+  width: 50%;
+}
+@media (max-width: calc(1024px - 1px)) {
+  .portable-text-image-row--inset {
+    width: 70%;
+  }
 }
 .portable-text-image-row img {
   width: 100%;
