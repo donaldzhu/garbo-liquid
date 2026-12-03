@@ -105,6 +105,7 @@
               </div>
             {%- else -%}
               <div class="nvd-mini"></div>
+              {% render 'cs-shipping-line' %}
               <div class="cart__ctas" {{ block.shopify_attributes }}>
                 <button
                   type="submit"

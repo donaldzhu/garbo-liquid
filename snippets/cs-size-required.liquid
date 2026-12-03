@@ -1,0 +1,94 @@
+{% comment %}
+  Chroma Studios: ring pages open with no ring size selected, and Add to cart
+  (and the express checkout buttons) ask for a size before continuing.
+  Links that carry ?variant= keep their size. Also wires the size guide popup.
+{% endcomment %}
+<p class="cs-size-required" data-cs-size-required role="alert" hidden>Please select a ring size.</p>
+<style>
+  .cs-size-required { font-family: "Dazzed", sans-serif; font-size: var(--small-copy, 1.3rem); color: #df2726; margin: 0 0 0.8rem; }
+  .cs-size-missing legend.form__label > span { color: #df2726; }
+</style>
+<script>
+  (function () {
+    if (window.csSizeRequiredReady) return;
+    window.csSizeRequiredReady = true;
+
+    var chosen = /[?&]variant=\d+/.test(window.location.search);
+
+    function sizeFieldset() {
+      var fieldsets = document.querySelectorAll('variant-selects fieldset');
+      for (var i = 0; i < fieldsets.length; i++) {
+        var legend = fieldsets[i].querySelector('legend span');
+        if (legend && legend.textContent.trim().toLowerCase() === 'ring size') return fieldsets[i];
+      }
+      return null;
+    }
+
+    function clearSize() {
+      if (chosen) return;
+      var fieldset = sizeFieldset();
+      if (!fieldset) return;
+      fieldset.querySelectorAll('input[type="radio"]:checked').forEach(function (input) {
+        input.checked = false;
+      });
+    }
+
+    function warn(show) {
+      var fieldset = sizeFieldset();
+      document.querySelectorAll('[data-cs-size-required]').forEach(function (el) { el.hidden = !show; });
+      if (fieldset) fieldset.classList.toggle('cs-size-missing', show);
+      if (show && fieldset) fieldset.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function needsSize() {
+      var fieldset = sizeFieldset();
+      return !!fieldset && !fieldset.querySelector('input[type="radio"]:checked');
+    }
+
+    function block(event) {
+      if (!needsSize()) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      warn(true);
+    }
+
+    document.addEventListener('change', function (event) {
+      var fieldset = sizeFieldset();
+      if (fieldset && fieldset.contains(event.target)) {
+        chosen = true;
+        warn(false);
+      }
+    }, true);
+
+    document.addEventListener('submit', function (event) {
+      if (event.target.matches && event.target.matches('form[data-type="add-to-cart-form"]')) block(event);
+    }, true);
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target.closest) return;
+      if (target.closest('[data-cs-size-guide-open]')) {
+        var dialog = document.querySelector('[data-cs-size-guide]');
+        if (dialog && dialog.showModal) dialog.showModal();
+        return;
+      }
+      var open = target.closest('[data-cs-size-guide]');
+      if (open && (target.closest('[data-cs-size-guide-close]') || target === open)) {
+        open.close();
+        return;
+      }
+      if (target.closest('.product-form__submit, [id^="PaymentButton-"]')) block(event);
+    }, true);
+
+    function start() {
+      clearSize();
+      new MutationObserver(clearSize).observe(document.body, { childList: true, subtree: true });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
+    }
+  })();
+</script>

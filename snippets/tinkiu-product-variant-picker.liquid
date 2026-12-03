@@ -48,7 +48,7 @@
             <span>{{ option.name }}</span>
             {% assign option_name = option.name | downcase %}
             {% if option_name == 'ring size' %}
-              <a href="/pages/how-it-works">Size Guide</a>
+              {% render 'cs-size-guide', option: option %}
             {% endif %}
           </legend>
           {% render 'product-variant-options'

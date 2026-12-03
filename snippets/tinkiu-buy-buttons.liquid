@@ -12,6 +12,7 @@
 {% endcomment %}
 <div {{ block.shopify_attributes }} class="tinkiu-buy-buttons">
   {%- if product != blank -%}
+    {% render 'cs-size-required' %}
     {%- liquid
       assign gift_card_recipient_feature_active = false
       if block.settings.show_gift_card_recipient and product.gift_card?
@@ -103,6 +104,7 @@
         </div>
       {%- endform -%}
     </product-form>
+    {% render 'cs-shipping-line' %}
   {%- else -%}
     <div class="product-form">
       <div class="product-form__buttons form">

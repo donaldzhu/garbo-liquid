@@ -20,8 +20,36 @@
   assign product_form_id = 'product-form-' | append: section.id
 -%}
 
-{%- for value in option.values -%}
+{%- liquid
+  comment
+    Chroma Studios: ring sizes always list smallest to largest, whatever order they are saved in on the product.
+    cs_order holds the positions of option.values in display order.
+  endcomment
+  assign cs_order = ''
+  assign cs_option_name = option.name | downcase
+  if cs_option_name == 'ring size'
+    for cs_n in (1..20)
+      assign cs_n_text = cs_n | append: ''
+      for cs_value in option.values
+        if cs_value.name == cs_n_text
+          assign cs_order = cs_order | append: forloop.index0 | append: ','
+        endif
+      endfor
+    endfor
+  endif
+  assign cs_order_list = cs_order | split: ','
+  if cs_order_list.size != option.values.size
+    assign cs_order = ''
+    for cs_value in option.values
+      assign cs_order = cs_order | append: forloop.index0 | append: ','
+    endfor
+    assign cs_order_list = cs_order | split: ','
+  endif
+-%}
+{%- for cs_position in cs_order_list -%}
   {%- liquid
+    assign cs_index = cs_position | plus: 0
+    assign value = option.values[cs_index]
     assign swatch_focal_point = null
     if value.swatch.image
       assign image_url = value.swatch.image | image_url: width: 50

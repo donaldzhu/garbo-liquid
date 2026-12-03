@@ -1,0 +1,63 @@
+{% comment %}
+  Chroma Studios: Shipping and Returns summaries under the buy buttons.
+  Wording is a short version of /pages/shipping-and-returns.
+  Accepts:
+  - product: {Object} product object
+{% endcomment %}
+{%- liquid
+  assign cs_is_memory = false
+  assign cs_handles = product.collections | map: 'handle'
+  if cs_handles contains 'memory' or product.title contains 'Memory'
+    assign cs_is_memory = true
+  endif
+-%}
+<div class="cs-info-tabs quick-add-hidden">
+  <div class="product__accordion accordion">
+    <details>
+      <summary>
+        <div class="summary__title">
+          <h2 class="h4 accordion__title">Shipping</h2>
+        </div>
+        {{- 'icon-caret.svg' | inline_asset_content -}}
+      </summary>
+      <div class="accordion__content rte">
+        <p>Free shipping in the US and Canada. All other countries are a $35 USD flat rate.</p>
+        {%- if cs_is_memory -%}
+          <p>Memory Collection rings are made to order. Each photo is set and sealed by hand, so they ship in 6 to 8 weeks.</p>
+        {%- else -%}
+          <p>In stock pieces ship within 1 to 3 business days.</p>
+        {%- endif -%}
+        <p>A tracking number is emailed as soon as your order ships.</p>
+      </div>
+    </details>
+  </div>
+  <div class="product__accordion accordion">
+    <details>
+      <summary>
+        <div class="summary__title">
+          <h2 class="h4 accordion__title">Returns</h2>
+        </div>
+        {{- 'icon-caret.svg' | inline_asset_content -}}
+      </summary>
+      <div class="accordion__content rte">
+        {%- if cs_is_memory -%}
+          <p>Memory Collection pieces are made individually for each customer and cannot be returned, exchanged or refunded.</p>
+        {%- else -%}
+          <p>Store credit is offered within 10 days of delivery. Items must be unworn and in their original packaging. Return shipping is paid by the customer.</p>
+          <p>To start a return, email <a href="mailto:contact@tinkiu.com">contact@tinkiu.com</a>.</p>
+        {%- endif -%}
+      </div>
+    </details>
+  </div>
+  <p class="cs-info-tabs__more">
+    <a href="/pages/shipping-and-returns">Full shipping and returns details</a> · <a href="/pages/faq">FAQ</a>
+  </p>
+</div>
+<style>
+  .cs-info-tabs { margin-top: 2rem; font-family: "Dazzed", sans-serif; }
+  .cs-info-tabs .accordion__title { font-family: "Dazzed", sans-serif; font-size: var(--small-copy, 1.3rem); font-weight: bold; text-transform: uppercase; color: #121212; }
+  .cs-info-tabs .accordion__content { font-size: var(--small-copy, 1.3rem); line-height: 1.4; color: #121212; }
+  .cs-info-tabs .accordion__content p { margin: 0 0 0.8rem; }
+  .cs-info-tabs__more { font-size: var(--small-copy, 1.3rem); margin: 1.2rem 0 0; }
+  .cs-info-tabs a { color: inherit; text-decoration: underline; }
+</style>

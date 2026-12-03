@@ -1,0 +1,19 @@
+{% comment %}
+  Chroma Studios: free shipping line shown under Add to cart and above Checkout.
+  Wording follows the Shipping & Returns page (US and Canada free on all orders).
+{% endcomment %}
+<p class="cs-shipping-line">
+  Free shipping in the US and Canada
+</p>
+<style>
+  .cs-shipping-line {
+    font-family: "Dazzed", sans-serif;
+    font-size: var(--small-copy, 1.3rem);
+    line-height: 1.3;
+    text-align: center;
+    color: #121212;
+    margin: 1rem 0 0;
+  }
+  .cart__ctas + .cs-shipping-line,
+  .cs-shipping-line--cart { margin: 0 0 1rem; }
+</style>
