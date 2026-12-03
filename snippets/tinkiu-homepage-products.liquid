@@ -1,4 +1,53 @@
-{% if data.hideSection != true %}
+{% comment %}
+  Homepage featured products.
+  blocks: section blocks of type featured_product (theme editor). When at least one has a product, they are used.
+  data: the Sanity "products" object, used only when no product is picked in the theme editor.
+{% endcomment %}
+{% liquid
+  assign picked = 0
+  for block in blocks
+    if block.type == 'featured_product' and block.settings.product != blank
+      assign picked = picked | plus: 1
+    endif
+  endfor
+%}
+{% if picked > 0 %}
+  {% unless hide %}
+    <div class="tinkiu-homepage__products">
+      {% render 'tinkiu-dot' %}
+      <div class="tinkiu-homepage__products-container">
+        <div class="tinkiu-homepage__products-container__labels">
+          {% for block in blocks %}
+            {% if block.type == 'featured_product' and block.settings.product != blank %}
+              <div class="tinkiu-list-item">
+                {% render 'tinkiu-homepage-large-list'
+                  , text: block.settings.label
+                  , isProduct: true %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="tinkiu-homepage__products-container__products">
+          {% for block in blocks %}
+            {% if block.type == 'featured_product' and block.settings.product != blank %}
+              <div class="tinkiu-homepage__product tinkiu-list-item" {{ block.shopify_attributes }}>
+                {% render 'tinkiu-product-insert'
+                  , id: block.settings.product.id %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      {% liquid
+        assign cta_link = button_link | default: routes.all_products_collection_url
+        assign cta_label = button_label | default: 'SHOP ALL PRODUCTS'
+      %}
+      {% render 'tinkiu-cta-button'
+        , link: cta_link
+        , label: cta_label %}
+    </div>
+  {% endunless %}
+{% elsif data.hideSection != true %}
   <div class="tinkiu-homepage__products">
     {% render 'tinkiu-dot' %}
     <div class="tinkiu-homepage__products-container">

@@ -7,13 +7,25 @@
 {% endfor %}
 
 
+{% comment %}
+  Content comes from the Shopify page itself (Online Store > Pages) when the page has a body.
+  Pages with an empty body still read from Sanity, so they can be moved over one at a time.
+{% endcomment %}
 <div class="tinkiu-text-only tinkiu-full-width">
-  {% render 'tinkiu-section-header'
-    , title: textOnly.title.value %}
-  <div class="tinkiu-portable-text">
-    {% render 'portable-text'
-      , portableText: textOnly.content.value %}
-  </div>
+  {% if page.content != blank %}
+    {% render 'tinkiu-section-header'
+      , title: page.title %}
+    <div class="tinkiu-portable-text">
+      {{ page.content }}
+    </div>
+  {% else %}
+    {% render 'tinkiu-section-header'
+      , title: textOnly.title.value %}
+    <div class="tinkiu-portable-text">
+      {% render 'portable-text'
+        , portableText: textOnly.content.value %}
+    </div>
+  {% endif %}
   {% assign cta = textOnly.cta.value %}
   {% if cta.buttonLabel != blank %}
     {% render 'tinkiu-cta-button'

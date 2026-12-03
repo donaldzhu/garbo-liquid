@@ -11,7 +11,39 @@
   "sections": {
     "tinkiu_homepage": {
       "type": "tinkiu-homepage",
-      "settings": {}
+      "settings": {
+        "products_hide": false,
+        "products_button_label": "SHOP ALL PRODUCTS",
+        "products_button_link": "shopify://collections/all"
+      },
+      "blocks": {
+        "fp1": {
+          "type": "featured_product",
+          "settings": {
+            "product": "celestria-memory-ring-gold-vermeil",
+            "label": ""
+          }
+        },
+        "fp2": {
+          "type": "featured_product",
+          "settings": {
+            "product": "fa-memory-ring-sterling-silver",
+            "label": ""
+          }
+        },
+        "fp3": {
+          "type": "featured_product",
+          "settings": {
+            "product": "celestial-jade-ring-sterling-silver",
+            "label": ""
+          }
+        }
+      },
+      "block_order": [
+        "fp1",
+        "fp2",
+        "fp3"
+      ]
     }
   },
   "order": [

@@ -38,8 +38,13 @@
         , intro: o.intro.value %}
       {% render 'tinkiu-homepage-feature'
         , data: o.feature.value %}
+      {% comment %} Featured products: set in the theme editor (blocks). Falls back to Sanity when no products are picked. {% endcomment %}
       {% render 'tinkiu-homepage-products'
-        , data: o.products.value %}
+        , data: o.products.value
+        , blocks: section.blocks
+        , hide: section.settings.products_hide
+        , button_label: section.settings.products_button_label
+        , button_link: section.settings.products_button_link %}
       {% if o.story.value.hideSection != true %}
         {% render 'tinkiu-story-preview'
           , data: o.story.value %}
@@ -56,8 +61,53 @@
 </div>
 
 {% schema %}
-  {
-    "name": "Tinkiu Homepage",
-    "settings": []
-  }
+{
+  "name": "Tinkiu Homepage",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Featured products"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add a Featured product block for each product to show, in order. With no blocks, the products set in Sanity are shown."
+    },
+    {
+      "type": "checkbox",
+      "id": "products_hide",
+      "label": "Hide featured products",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "products_button_label",
+      "label": "Button label",
+      "default": "SHOP ALL PRODUCTS"
+    },
+    {
+      "type": "url",
+      "id": "products_button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured_product",
+      "name": "Featured product",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label (optional)"
+        }
+      ]
+    }
+  ]
+}
 {% endschema %}
